@@ -21,16 +21,17 @@ The following accounts have been created on this system and are as following:
 
 ### (tr) sign in commands
 
+- for accessing vm from other machines
 
-    ssh -i ~/.ssh/cybr371 -p 24212 cybr371@172.16.26.135 
-    
-    ssh -i ~/.ssh/ben -p 24212 ben@172.16.26.135
-    
-    ssh -i ~/.ssh/david -p 24212 david@172.16.26.135
-    
-    ssh -i ~/.ssh/mary -p 24212 mary@172.16.26.135
-    
-    ssh -i ~/.ssh/masood -p 24212 masood@172.16.26.135
+        ssh -i ~/.ssh/cybr371 -p 24212 cybr371@172.16.26.135 
+        
+        ssh -i ~/.ssh/ben -p 24212 ben@172.16.26.135
+        
+        ssh -i ~/.ssh/david -p 24212 david@172.16.26.135
+        
+        ssh -i ~/.ssh/mary -p 24212 mary@172.16.26.135
+        
+        ssh -i ~/.ssh/masood -p 24212 masood@172.16.26.135
 
 
 
@@ -68,9 +69,12 @@ rewriting the entire file (which is done using > )
 
     ls –l mytext.txt
 
-##  Question 1: What does the permission of the file indicate?
-
+##  Question 1: What does the permission of the file, mytext.txt, indicate?
 <br/></br>
+![image_12](lab1%20images/image_12.png)
+
+read and write for owner and group, read for others
+
 <br/></br>
 ##
 
@@ -93,6 +97,9 @@ And view the content of the file using the cat command.
 
 ##  Question 2: login as user “david” in a new terminal tab and write a command to add a line “This is from david” to the mytext.txt file. (Write the command and explain why the operation is either successful or not)
 <br/></br>
+david is not a member of the group sudo and hence can only read from the file
+
+![image_14](lab1%20images/image_15.png)
 <br/></br>
 ##
 
@@ -126,7 +133,8 @@ Usage Scenario: if 10 ACL entries had been created for 10 different users and gr
 
 **Step 11** – We can change the mask value, using the **setfacl** command itself (from the cybr371 terminal):
 
-    setfacl -m mask:r mytext.txt
+    setfacl -m mask:r mytext.txt    
+
 
 With the command above, we set the mask to allow only reading permissions (For the user david and . Let’s check the output of **getfacl** command now:
 
@@ -146,14 +154,26 @@ As you can see the mask was re-calculated and it now reflects the maximum permis
 
 ## Question 3 – Write a command to use ACL to completely deny access to the mytext.txt for david. Write the command in the following box.
 <br/></br>
+
+    setfacl -m u:david:- mytext.txt && getfacl mytext.txt
+
+![image_16](lab1%20images/image_16.png)
+
+![image_17](lab1%20images/image_17.png)
 <br/></br>
 ##
 ## Question 4: write a command to create an ACL for user mary with write and execute permissions only on the file mytext.txt.
 <br/></br>
+
+     setfacl -m u:mary:wx mytext.txt && getfacl mytext.txt
+
 <br/></br>
 ##
 ## Question 5 – Login as user masood and issue a command to read the content of the file mytext.txt in the cybr371’s home directory. Can the user masood read the file? Write the commands and explain why he can or cannot do so.
 <br/></br>
+![image_18](lab1%20images/image_18.png)
+
+user masood can read as read permission for other is present
 <br/></br>
 ##
 
