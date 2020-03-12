@@ -15,7 +15,7 @@ The following accounts have been created on this system and are as following:
 
 *** To check the groups which a user belongs to, issue the command:
 
-        id username  
+    id username  
 
 
 *** You can always use the command “man <other commands)” to view more information
