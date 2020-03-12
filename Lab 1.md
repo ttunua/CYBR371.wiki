@@ -2,6 +2,13 @@
 
 Notes:
 
+- Imported the Lubuntu.ova into VMWare
+- Setup SSH access to work in vm from MacOS/IpadOS
+  - added in a public key per user
+    - uses ssh server with appropriate config
+  - SSH passwords disabled
+
+
 The following accounts have been created on this system and are as following:
 
 | Username | Password | Primary Group |
@@ -11,6 +18,21 @@ The following accounts have been created on this system and are as following:
 |   david  |    david    |       david       |
 |   mary   |     mary    |       mary        |
 |   masood |    masood   |       masood      |
+
+### (tr) sign in commands
+
+
+    ssh -i ~/.ssh/cybr371 -p 24212 cybr371@172.16.26.135 
+    
+    ssh -i ~/.ssh/ben -p 24212 ben@172.16.26.135
+    
+    ssh -i ~/.ssh/david -p 24212 david@172.16.26.135
+    
+    ssh -i ~/.ssh/mary -p 24212 mary@172.16.26.135
+    
+    ssh -i ~/.ssh/masood -p 24212 masood@172.16.26.135
+
+
 
 
 *** To check the groups which a user belongs to, issue the command:
@@ -47,6 +69,7 @@ rewriting the entire file (which is done using > )
     ls –l mytext.txt
 
 ##  Question 1: What does the permission of the file indicate?
+
 <br/></br>
 <br/></br>
 ##
