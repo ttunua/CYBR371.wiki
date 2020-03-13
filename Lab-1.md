@@ -2,7 +2,7 @@
 
 Notes:
 
-- Imported the Lubuntu.ova into VMWare
+- Imported the Lubuntu.ova into VMware
 - Setup SSH access to work in vm from MacOS/IpadOS
   - added in a public key per user
     - uses ssh server with appropriate config
