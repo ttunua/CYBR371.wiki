@@ -23,22 +23,26 @@ The following accounts have been created on this system and are as following:
 
 - for accessing vm from other machines
 
-        ssh -i ~/.ssh/cybr371 -p 24212 cybr371@172.16.26.135 
-        
-        ssh -i ~/.ssh/ben -p 24212 ben@172.16.26.135
-        
-        ssh -i ~/.ssh/david -p 24212 david@172.16.26.135
-        
-        ssh -i ~/.ssh/mary -p 24212 mary@172.16.26.135
-        
-        ssh -i ~/.ssh/masood -p 24212 masood@172.16.26.135
+  ```
+    ssh -i ~/.ssh/cybr371 -p 24212 cybr371@172.16.26.135 
+    
+    ssh -i ~/.ssh/ben -p 24212 ben@172.16.26.135
+    
+    ssh -i ~/.ssh/david -p 24212 david@172.16.26.135
+    
+    ssh -i ~/.ssh/mary -p 24212 mary@172.16.26.135
+    
+    ssh -i ~/.ssh/masood -p 24212 masood@172.16.26.135
+  ```
 
 
 
 
 *** To check the groups which a user belongs to, issue the command:
 
-    id username  
+```
+id username  
+```
 
 
 *** You can always use the command “man <other commands)” to view more information
@@ -46,8 +50,10 @@ about a command. man stands for “manual”
 
 Example:
 
-    man ls
-    man setfacl
+```
+man ls
+man setfacl
+```
 
 Access Control Lists (ACLs)
 
@@ -57,17 +63,23 @@ Access Control Lists (ACLs)
 
 **Step 3** - Create a file named “**mytext.txt**” in the home directory using the following command:
 
-    touch mytext.txt
+```
+touch mytext.txt
+```
 
 **Step 4** – add a new line to the file:
 
-    echo “This file was created by cybr371” >> mytext.txt
+```
+echo “This file was created by cybr371” >> mytext.txt
+```
 In the above command >> means the line is appended to the end of the file rather than
 rewriting the entire file (which is done using > )
 
 **Step 5** – Check the permissions of the file:
 
-    ls –l mytext.txt
+```
+ls –l mytext.txt
+```
 
 ##  Question 1: What does the permission of the file, mytext.txt, indicate?
 <br/></br>
@@ -80,7 +92,9 @@ read and write for owner and group, read for others
 
 **Step 6** - Check the acl of the file by inputting the filename as an argument to the getfacl command.
 
-    getfacl mytext.txt
+```
+getfacl mytext.txt
+```
 
 ![image](lab1%20images/image.png)
 
@@ -88,8 +102,10 @@ read and write for owner and group, read for others
 
 **Step 7** – Open a new terminal tab and login as user “**ben**” and write the following commands to append a line “This is from ben” to mytext.txt file in the **cybr371’s home directory** (use absolute path)
 
-    su – ben
-	echo “This line is from ben” >> /home/cybr371/mytext.txt
+```
+su – ben
+echo “This line is from ben” >> /home/cybr371/mytext.txt
+```
 
 And view the content of the file using the cat command.
 
@@ -105,7 +121,9 @@ david is not a member of the group sudo and hence can only read from the file
 
 **Step 8** - We want to give user (**david**), a specific set of privileges on the file. Using the **cybr371 terminal tab**, run:
 
-    setfacl -m u:david:rw mytext.txt
+```
+setfacl -m u:david:rw mytext.txt
+```
 
 -m option (short for --modify) allows us to change the ACLs of a file, rather than the permission descriptions *u:david:rw*.
 
@@ -113,7 +131,9 @@ We have three ‘**sections**’ (*u:david:rw*) divided by colons. In the first 
 
 **Step 9** - To see if access control lists are defined for a file or directory, run the ls –l command and look for a “+” character at the end of the permission line.
 
-    ls –l
+```
+ls –l
+```
 
 ![image_3](lab1%20images/image_3.png)
 
@@ -121,7 +141,9 @@ We have three ‘**sections**’ (*u:david:rw*) divided by colons. In the first 
 
 The + sign at the end of permission column indicates that the file contains an ACL. If we now try to run the ‘getfacl’ command, we can see that its output reflects the changes we made:
 
-    getfacl mytext.txt
+```
+getfacl mytext.txt
+```
 
 ![image_5](lab1%20images/image_5.png)
 
@@ -133,12 +155,16 @@ Usage Scenario: if 10 ACL entries had been created for 10 different users and gr
 
 **Step 11** – We can change the mask value, using the **setfacl** command itself (from the cybr371 terminal):
 
-    setfacl -m mask:r mytext.txt    
+```
+setfacl -m mask:r mytext.txt    
+```
 
 
 With the command above, we set the mask to allow only reading permissions (For the user david and . Let’s check the output of **getfacl** command now:
 
-    getfacl mytext.txt
+```
+getfacl mytext.txt
+```
 
 ![image_6](lab1%20images/image_6.png)
 
@@ -146,7 +172,9 @@ As you can see, not only the changes we made to the mask is now reported, but al
 
 **Step 12** - The ACLs mask also gets automatically re-calculated when we assign or change permissions with setfacl (unless the -n option is specified). Let’s demonstrate that with changing the permissions of the david to rwx and then check the getfacl output:
 
-    setfacl -m u:david:rwx mytext.txt && getfacl mytext.txt
+```
+setfacl -m u:david:rwx mytext.txt && getfacl mytext.txt
+```
 
 ![image_7](lab1%20images/image_7.png)
 
@@ -155,7 +183,9 @@ As you can see the mask was re-calculated and it now reflects the maximum permis
 ## Question 3 – Write a command to use ACL to completely deny access to the mytext.txt for david. Write the command in the following box.
 <br/></br>
 
-    setfacl -m u:david:- mytext.txt && getfacl mytext.txt
+```
+setfacl -m u:david:- mytext.txt && getfacl mytext.txt
+```
 
 ![image_16](lab1%20images/image_16.png)
 
@@ -165,7 +195,9 @@ As you can see the mask was re-calculated and it now reflects the maximum permis
 ## Question 4: write a command to create an ACL for user mary with write and execute permissions only on the file mytext.txt.
 <br/></br>
 
-     setfacl -m u:mary:wx mytext.txt && getfacl mytext.txt
+```
+ setfacl -m u:mary:wx mytext.txt && getfacl mytext.txt
+```
 
 <br/></br>
 ##
@@ -183,17 +215,23 @@ The default ACL is a specific type of permission assigned to a directory, that d
 
 **Step 13** - We create a directory and assign default ACL to it by using the -d option:
 
-    mkdir test && setfacl -d -m u:david:rw test
+```
+mkdir test && setfacl -d -m u:david:rw test
+```
 
 We can examine the output of the getfacl for that directory:
 
-    getfacl test
+```
+getfacl test
+```
 
 ![image_8](lab1%20images/image_8.png)
 
 The default permissions have been assigned correctly. Now we can verify them by creating a file inside of the test directory and verify its permissions by running getfacl command:
 
-    touch test/newfile.txt && getfacl test/newfile.txt
+```
+touch test/newfile.txt && getfacl test/newfile.txt
+```
 
 ![image_9](lab1%20images/image_9.png)
 
